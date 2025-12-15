@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meaning-Driven Task System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task System</h1>
+            <button id="openAddTask" class="primary-btn">+ Add Task</button>
+        </header>
+
+        <div id="tasksGrid" class="tasks-grid"></div>
+
+        <!-- Add Task Modal -->
+        <div id="addTaskModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add Task</h2>
+                    <button id="closeModal" class="close-btn">&times;</button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input type="text" id="taskTitle" placeholder="Enter task title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="semanticType">Semantic Type</label>
+                        <select id="semanticType">
+                            <option value="">Select type...</option>
+                            <option value="growth">Growth</option>
+                            <option value="connection">Connection</option>
+                            <option value="creation">Creation</option>
+                            <option value="reflection">Reflection</option>
+                            <option value="movement">Movement</option>
+                            <option value="nourishment">Nourishment</option>
+                            <option value="exploration">Exploration</option>
+                            <option value="restoration">Restoration</option>
+                        </select>
+                    </div>
+
+                    <div class="preview-section">
+                        <label>Preview</label>
+                        <div id="taskPreview" class="task-card preview">
+                            <div class="visual-token">
+                                <div class="icon">?</div>
+                            </div>
+                            <div class="task-title">Your task title</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="cancelTask" class="secondary-btn">Cancel</button>
+                    <button id="addTask" class="primary-btn" disabled>Add Task</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

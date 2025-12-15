@@ -1,0 +1,262 @@
+$black_000: #000000;
+$black_222: #222222;
+$darkgray_999: #999999;
+$dimgray_666: #666666;
+$gainsboro_ddd: #dddddd;
+$lightgray_ccc: #cccccc;
+$white_fff: #ffffff;
+$whitesmoke_eee: #eeeeee;
+$whitesmoke_f5f5f5: #f5f5f5;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: $whitesmoke_f5f5f5;
+  color: $black_222;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 40px 20px;
+}
+
+header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.primary-btn {
+  background: $black_222;
+  color: $white_fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+
+  &:hover {
+    background: $black_000;
+  }
+
+  &:disabled {
+    background: $lightgray_ccc;
+    cursor: not-allowed;
+  }
+}
+
+.secondary-btn {
+  background: $white_fff;
+  color: $black_222;
+  border: 1px solid $gainsboro_ddd;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+
+  &:hover {
+    background: $whitesmoke_f5f5f5;
+  }
+}
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.task-card {
+  background: $white_fff;
+  border-radius: 8px;
+  padding: 24px;
+  cursor: pointer;
+  transition: transform .1s;
+  border: 2px solid transparent;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &.done {
+    opacity: .5;
+    border-color: $black_222;
+
+    .visual-token {
+      opacity: .5;
+    }
+
+    .task-title {
+      text-decoration: line-through;
+    }
+  }
+
+  &.preview {
+    cursor: default;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.visual-token {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  position: relative;
+
+  .icon {
+    font-size: 36px;
+    line-height: 1;
+  }
+}
+
+.task-title {
+  color: $black_222;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  &.hidden {
+    display: none;
+  }
+}
+
+.modal-content {
+  background: $white_fff;
+  border-radius: 12px;
+  max-height: 90vh;
+  max-width: 500px;
+  overflow-y: auto;
+  width: 90%;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid $whitesmoke_eee;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: $dimgray_666;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+
+  &:hover {
+    color: $black_222;
+  }
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-footer {
+  border-top: 1px solid $whitesmoke_eee;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid $gainsboro_ddd;
+    border-radius: 6px;
+    font-size: 14px;
+
+    &:focus {
+      border-color: $black_222;
+      outline: none;
+    }
+  }
+
+  select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid $gainsboro_ddd;
+    border-radius: 6px;
+    font-size: 14px;
+
+    &:focus {
+      border-color: $black_222;
+      outline: none;
+    }
+  }
+}
+
+.preview-section {
+  margin-top: 32px;
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: $darkgray_999;
+
+  p {
+    font-size: 16px;
+  }
+}
